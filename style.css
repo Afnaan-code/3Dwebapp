@@ -1,0 +1,341 @@
+@import url("https://fonts.cdfonts.com/css/pp-neue-montreal");
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'PP Neue Montreal', 'Inter', system-ui, sans-serif;
+    background: #0d0d0d;
+    color: #e0dfdf;
+    overflow-x: hidden;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+}
+
+h2 {
+    font-size: clamp(1.5rem, 3vw, 3rem);
+    font-weight: 500;
+    line-height: 1.125;
+    letter-spacing: -0.03em;
+}
+
+p {
+    font-size: 1.1rem;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #5d5d5d;
+}
+
+/* ===== SECTIONS ===== */
+section {
+    position: relative;
+    width: 100vw;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* ===== INTRO ===== */
+.intro {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0d0d0d;
+    color: #e0dfdf;
+    padding: 2rem;
+    text-align: center;
+    height: 100vh;
+}
+
+.intro h1 {
+    opacity: 0;
+    transform: translateY(60px);
+}
+
+/* ===== PRODUCT OVERVIEW ===== */
+.product-overview {
+    position: relative;
+    height: 100vh;
+    background: #e0dfdf;
+    color: #0d0d0d;
+}
+
+.header-1 {
+    position: relative;
+    width: 200vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0.2rem;
+    transform: translateX(0%);
+}
+
+.header-1 h1 {
+    width: 100%;
+    font-size: clamp(4rem, 15vw, 15vw);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.header-1 h1 .char {
+    display: inline-block;
+    overflow: hidden;
+}
+
+.header-1 h1 .char > span {
+    display: block;
+    transform: translateY(100%);
+    will-change: transform;
+}
+
+.header-2 {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 150vw;
+    height: 100vh;
+    color: #e0dfdf;
+    transform: translateX(100%);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    padding: 0.2rem;
+    font-size: clamp(4rem, 15vw, 15vw);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.circular-mask {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #0d0d0d;
+    clip-path: circle(0% at 50% 50%);
+    z-index: 1;
+}
+
+/* ===== TOOLTIPS ===== */
+.tooltips {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    width: 80%;
+    height: 70%;
+    gap: 15rem;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.tooltip {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    color: #e0dfdf;
+}
+
+.tooltip-right {
+    justify-content: flex-end;
+    align-items: flex-end;
+    text-align: right;
+}
+
+.tooltip .icon {
+    font-size: 2.5rem;
+    overflow: hidden;
+}
+
+.tooltip .icon ion-icon {
+    display: block;
+    transform: translateY(100%);
+    will-change: transform;
+}
+
+.tooltip .divider {
+    width: 100%;
+    height: 1px;
+    background: #5d5d5d;
+    margin: 0.5rem 0;
+    transform: scaleX(0);
+}
+
+.tooltip-left .divider {
+    transform-origin: right center;
+}
+
+.tooltip-right .divider {
+    transform-origin: left center;
+}
+
+.tooltip .title .line,
+.tooltip .description .line {
+    display: block;
+    overflow: hidden;
+}
+
+.tooltip .title .line > span,
+.tooltip .description .line > span {
+    display: block;
+    transform: translateY(100%);
+    will-change: transform;
+}
+
+.tooltip-right .icon,
+.tooltip-right .title,
+.tooltip-right .description {
+    width: 70%;
+    margin-left: auto;
+}
+
+/* ===== MODEL CONTAINER ===== */
+.model-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.model-container canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* ===== FEATURES ===== */
+.features {
+    background: #0d0d0d;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 5%;
+    gap: 12rem;
+    min-height: 200vh;
+}
+
+.feature-row {
+    display: flex;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(80px);
+}
+
+.feature-text {
+    max-width: 550px;
+}
+
+.feature-text.right {
+    margin-left: auto;
+    text-align: right;
+}
+
+.feature-text h2 {
+    margin-bottom: 1.5rem;
+    color: #e0dfdf;
+}
+
+.feature-text p {
+    color: #5d5d5d;
+}
+
+/* ===== OUTRO ===== */
+.outro {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #0d0d0d;
+    color: #e0dfdf;
+    padding: 2rem;
+    text-align: center;
+    height: 100vh;
+    gap: 2.5rem;
+}
+
+.outro h1 {
+    opacity: 0;
+    transform: translateY(40px);
+}
+
+.cta-btn {
+    display: inline-block;
+    padding: 1rem 3rem;
+    border: 1px solid #e0dfdf;
+    color: #e0dfdf;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: all 0.4s ease;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.cta-btn:hover {
+    background: #e0dfdf;
+    color: #0d0d0d;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1000px) {
+    .tooltips {
+        width: 90%;
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+    }
+
+    .tooltip {
+        width: 85%;
+    }
+
+    .tooltip-right {
+        justify-content: flex-start;
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .tooltip-right .icon,
+    .tooltip-right .title,
+    .tooltip-right .description {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .tooltip .divider {
+        width: 50%;
+    }
+
+    .features {
+        padding: 5rem 6%;
+        gap: 6rem;
+    }
+
+    .feature-text.right {
+        margin-left: 0;
+        text-align: left;
+    }
+}
